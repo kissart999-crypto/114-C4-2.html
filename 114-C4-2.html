@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第四課《米食飄香》教學互動-柔和淺色版</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: "標楷體", "DFKai-SB", "BiauKai", serif;
+            /* 淺古米色底：保護視力、帶有米食文化的溫潤感 */
+            background-color: #F4F1EA; 
+        }
+
+        /* 置頂區域 */
+        .header-area {
+            height: 16vh;
+            background-color: #E8E2D5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 3px solid #D4A017; /* 稻穗金邊框 */
+            z-index: 100;
+        }
+
+        .lesson-title {
+            color: #5D4037; /* 深褐色文字 */
+            font-size: 26px; 
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .nav-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 10px;
+        }
+
+        .nav-btn {
+            color: #5D4037;
+            background: none;
+            border: 2px solid #D7CCC8;
+            padding: 8px 15px;
+            font-size: 1.2vw;
+            cursor: pointer;
+            border-radius: 6px;
+            font-family: "標楷體";
+            transition: 0.3s;
+        }
+
+        .nav-btn.active {
+            background-color: #D4A017; /* 稻穗金啟動 */
+            border-color: #B8860B;
+            color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        /* 主容器 */
+        .main-container {
+            display: flex;
+            height: 84vh;
+            width: 100vw;
+        }
+
+        .tab-panel {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .tab-panel.active {
+            display: flex;
+        }
+
+        /* 每一欄 */
+        .group-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #E0DBCF;
+            padding: 20px 15px;
+        }
+
+        /* 淺色交替 */
+        .group-column:nth-child(even) { background-color: #EFEBE1; }
+        .group-column:last-child { border-right: none; }
+
+        /* 組別標籤 */
+        .group-label {
+            background-color: #8D6E63; /* 溫和的棕色 */
+            color: #FFFFFF;
+            text-align: center;
+            font-size: 2vw;
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* 題目內容：30級標楷體 */
+        .question-content {
+            flex: 2;
+            display: flex;
+            align-items: center;
+            color: #3E2723;
+            font-size: 2.4vw; 
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* 答案區域 */
+        .ans-display-area {
+            flex: 1.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            border: 2px dashed #D4A017;
+        }
+
+        .ans-text {
+            display: none;
+            font-size: 2.1vw;
+            color: #D35400; /* 溫暖的橘褐色答案 */
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .ans-toggle {
+            height: 7vh;
+            width: 100%;
+            font-size: 1.2vw;
+            cursor: pointer;
+            background-color: #A1887F;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            font-family: "標楷體";
+        }
+
+        .ans-toggle.active { background-color: #5D4037; }
+    </style>
+</head>
+<body>
+
+    <div class="header-area">
+        <div class="lesson-title">第四課 米食飄香</div>
+        <div class="nav-header">
+            <button class="nav-btn active" onclick="showTab(0)">一、課文大意</button>
+            <button class="nav-btn" onclick="showTab(1)">二、語文焦點</button>
+            <button class="nav-btn" onclick="showTab(2)">三、字音字形</button>
+            <button class="nav-btn" onclick="showTab(3)">四、閱讀理解</button>
+            <button class="nav-btn" onclick="showTab(4)">五、寫作練習</button>
+        </div>
+    </div>
+
+    <div class="main-container" id="container">
+        </div>
+
+    <script>
+        const lessonData = [
+            {
+                title: "一、課文大意",
+                questions: [
+                    ["過年必備、象徵「年年高升」的米食是什麼？", "年糕"],
+                    ["端午節時，用竹葉包裹的米食是什麼？", "粽子"],
+                    ["軟Ｑ有彈性、常裹花生粉或芝麻粉的是？", "麻糬"],
+                    ["為何說米食是「老祖先智慧的結晶」？", "加工變化展現<br>風味與保存智慧"],
+                    ["本課主要介紹台灣米食，傳達什麼情感？", "熱愛土地與文化認同"]
+                ]
+            },
+            {
+                title: "二、語文焦點",
+                questions: [
+                    ["「垂涎三尺」是用來描寫哪種感官反應？", "視覺與味覺"],
+                    ["「陣陣香味撲鼻而來」是哪種描寫技巧？", "嗅覺描寫"],
+                    ["請找出課文中形容口感的「疊字詞」？", "軟Ｑ軟Ｑ、熱騰騰"],
+                    ["「不僅……更是……」是什麼樣的句型？", "遞進句"],
+                    ["形容東西多樣、精采，用了哪個成語？", "琳瑯滿目"]
+                ]
+            },
+            {
+                title: "三、字音字形",
+                questions: [
+                    ["「磨」漿與石「磨」，讀音有何不同？", "ㄇㄛˊ(動)/ㄇㄛˋ(名)"],
+                    ["改錯：外婆親手包的「棕」子真好吃。", "棕 → 粽"],
+                    ["「糯」米與「懦」弱，分別是什麼部首？", "米部／心部"],
+                    ["寫出國字：年「ㄍㄠ」與麻「ㄕㄨˇ」。", "糕／糬"],
+                    ["「飄香」的「飄」字在文中是什麼意思？", "隨風散播"]
+                ]
+            },
+            {
+                title: "四、閱讀理解",
+                questions: [
+                    ["為什麼米食與傳統節慶密不可分？", "不同米食代表<br>吉祥祝福"],
+                    ["文中提到「飯糰」有哪些適合現代人的優點？", "飽足感強、攜帶方便"],
+                    ["「米食飄香」的香，除了食物還有什麼？", "傳承香、人情味"],
+                    ["哪一種米食加工方式最讓你印象深刻？", "磨漿、壓榨、蒸煮等"],
+                    ["本課展現了農村社會的什麼特質？", "勤勞、樸實、惜物"]
+                ]
+            },
+            {
+                title: "五、寫作練習",
+                questions: [
+                    ["用「視覺」描寫一種米食的外觀。", "例：紅白相間的湯圓在甜湯裡滾動"],
+                    ["用「味覺」描寫咬下麻糬的感覺。", "例：Ｑ彈滋味在舌尖化開"],
+                    ["用「不僅……更是……」造句。", "例：是美味更是智慧"],
+                    ["運用「擬人法」描述熱騰騰的飯糰。", "例：穿著海苔外衣的飯糰在招手"],
+                    ["寫出一句感謝農民或讚美稻米的話。", "例：粒粒皆辛苦，感恩土地"]
+                ]
+            }
+        ];
+
+        function init() {
+            const container = document.getElementById('container');
+            lessonData.forEach((section, sIdx) => {
+                const panel = document.createElement('div');
+                panel.className = `tab-panel ${sIdx === 0 ? 'active' : ''}`;
+                panel.id = `panel${sIdx}`;
+                
+                section.questions.forEach((q, qIdx) => {
+                    const col = document.createElement('div');
+                    col.className = 'group-column';
+                    col.innerHTML = `
+                        <div class="group-label">${['一','二','三','四','五'][qIdx]}</div>
+                        <div class="question-content">${q[0]}</div>
+                        <div class="ans-display-area"><div class="ans-text">${q[1]}</div></div>
+                        <button class="ans-toggle" onclick="toggleAns(this)">顯示答案</button>
+                    `;
+                    panel.appendChild(col);
+                });
+                container.appendChild(panel);
+            });
+        }
+
+        function showTab(n) {
+            const btns = document.querySelectorAll('.nav-btn');
+            const panels = document.querySelectorAll('.tab-panel');
+            btns.forEach((b, i) => b.className = i === n ? 'nav-btn active' : 'nav-btn');
+            panels.forEach((p, i) => p.className = i === n ? 'tab-panel active' : 'tab-panel');
+        }
+
+        function toggleAns(btn) {
+            const ansText = btn.parentElement.querySelector('.ans-text');
+            if (ansText.style.display === 'block') {
+                ansText.style.display = 'none';
+                btn.innerText = '顯示答案';
+                btn.classList.remove('active');
+            } else {
+                ansText.style.display = 'block';
+                btn.innerText = '隱藏答案';
+                btn.classList.add('active');
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
